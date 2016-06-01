@@ -1,1 +1,1 @@
-[Setting up the test machines](centos_dell_optiplex7040)
+[Setting up the test machines](Installing CentOS on Dell Optiplex 7040)
