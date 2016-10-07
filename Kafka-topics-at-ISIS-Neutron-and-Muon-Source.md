@@ -4,7 +4,7 @@ This is the naming convention for Apache Kafka topics at ISIS Neutron and Muon S
 
 Instrument name in capitals followed by an underscore and the topic description in camelCase. We currently have three topics per instrument: `INSTR_events`, `INSTR_runInfo` and `INSTR_detSpecMap`.
 
-For example: `SANS2D_events`, `SANS2d_runInfo` and `SANS2D_detSpecMap`.
+For example: `SANS2D_events`, `SANS2D_runInfo` and `SANS2D_detSpecMap`.
 
 # Topic content
 
