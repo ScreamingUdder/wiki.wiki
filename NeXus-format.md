@@ -39,9 +39,7 @@ timeperiod` or `pulse` etc?
 
 ## Timestamps
 
-Integers are preferable as they are easier to work with and compress
-better (varint encoding). Should at least allow the use of integers in
-the standard.
+Integers are preferable as they are easier to work with and may be cheaper to compress. We should at least allow the use of integers in the standard.
 
 There should be an attribute for time datasets to define the length of
 an integer tick. Mark suggests calling it `time_unit` and specifying in
