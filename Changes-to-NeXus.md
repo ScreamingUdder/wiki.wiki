@@ -41,7 +41,7 @@ Name to be decided ("`relative_to`*), possible values? (`unix`,
 
 Have a step name or type field so that can explicitly be `_ms`, `timeperiod` or `pulse` etc?
 
-## New object for "waveforms"
+## New object for "timestamp-only" data
 
 Choppers will need a 1D dataset of the timestamp for each rotation. They do not need corresponding values and so don't fit nicely in `NXlog` or `NXevent_log`. Single pixels, aka monitors, similarly only require timestamps.
 
