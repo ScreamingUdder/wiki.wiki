@@ -9,6 +9,8 @@ HDF4 not supporting different names for links, practically requiring
 that every dataset name be unique. This is no longer a problem with
 HDF5, we can and should aim for consistent naming.
 
+See also [page on ESS wiki](https://ess-ics.atlassian.net/wiki/display/DMSC/Terminology).
+
 **number - id**
 
 In my opinion if something is used for identification it should always
