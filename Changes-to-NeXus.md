@@ -1,24 +1,37 @@
-## Changes to NXlog
+## Changes to NeXus standard
+
+Depreciate `NXevent_data` and replace with `NXevent_log`. Consistent with `NXlog` but for event data.
 
 Incorporates many ideas from Mark Koennecke's proposal for an
 `NXstream`.
 (https://github.com/nexusformat/NIAC/blob/master/2016/NXStreaming.md).
 
+Base on `NXlog`.
+
 Allow multidimensional arrays for the value dataset to support other
 data such as images.
 
 Add two additional parameters to mark intervals in the data, for example
-at each neutron pulse, regular time interval or segment of streamed
-data.
+at a regular time interval or segment of streamed data.
 
 `step_time[nSteps]` : time of the step relative to the `start`
 attribute of the `time` field
 
 `step_index[nSteps]` : index in the `value` array at the
-corresponding `marker_time`
+corresponding `step_time`
 
 Name to be decided. Suggestions: mark, marker, bookmark, step, segment,
-section, slice
+section, slice.
+
+For intervals corresponding to pulses use:
+
+`pulse_time[nPulses]` : time of the step relative to the `start`
+attribute of the `time` field
+
+`pulse_index[nPulses]` : index in the `value` array at the
+corresponding `pulse_time`
+
+`pulse_time` and `pulse_index` would normally be links to `NXsource`.
 
 Additional attribute of the `time` field to allow it to use the time
 difference from the `step_time, `UNIX epoch, or the `start` attribute.
@@ -26,12 +39,7 @@ Name to be decided ("`relative_to`*), possible values? (`unix`,
 `start`, `step`). Or can the start attribute be a start time integer or
 `unix`/`step` string?
 
-With these changes is there any reason to also have `NXevent_data`? Do
-the name fields have to match the standard? (then value=detid is not
-clear)
-
-Have a step name or type field so that can explicitly be `_ms
-timeperiod` or `pulse` etc?
+Have a step name or type field so that can explicitly be `_ms`, `timeperiod` or `pulse` etc?
 
 ## Timestamps
 
