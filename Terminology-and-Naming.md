@@ -15,7 +15,7 @@ In my opinion if something is used for identification it should always
 be an "id", "number" is ambiguous with the total number of *somethings*.
 This is mostly, but not always, adhered to in SNS and ISIS files.
 
-**detector bank - detector panel**
+**detector bank - detector panel - detector module**
 
 I prefer "bank" to "panel" as I think that "panel" implies a flat array.
 However, Morten has been using "panel" so perhaps this is already the
