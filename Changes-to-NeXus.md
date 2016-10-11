@@ -1,4 +1,4 @@
-## Changes to NeXus standard
+## New object `NXevent_log`
 
 Depreciate `NXevent_data` and replace with `NXevent_log`. Consistent with `NXlog` but for event data.
 
@@ -40,6 +40,12 @@ Name to be decided ("`relative_to`*), possible values? (`unix`,
 `unix`/`step` string?
 
 Have a step name or type field so that can explicitly be `_ms`, `timeperiod` or `pulse` etc?
+
+## New object for "waveforms"
+
+Choppers will need a 1D dataset of the timestamp for each rotation. They do not need corresponding values and so don't fit nicely in `NXlog` or `NXevent_log`. Single pixels, aka monitors, similarly only require timestamps.
+
+Allowing `value` or `id` dataset in `NXlog` or `NXevent_log` to have a length of 1, would make sense for single pixels, but not for choppers...
 
 ## Timestamps
 
