@@ -15,9 +15,13 @@ Then install iperf3
 ```
 yum --enablerepo=epel install iperf3
 ```
-
+Start iperf server with
+```
+iperf3 -s
+```
 ## On Ubuntu
 Install iperf with
 ```
 sudo apt-get install iperf
 ```
+
