@@ -19,7 +19,8 @@ For the ethernet port on the motherboard:
   - `yum install net-tools`, after which you can use `ifconfig` to see ip etc
 
 For the 10 Gbps cards (Intel X540-T2):
-- If they are not already installed do
+- Card should go in the PCIe x16 slot, this is the black one at the bottom of the board, not the blue one which is only wired for x4.
+- If gcc, make and **matching** kernel and kernel headers are not already installed do
 ```
 yum install gcc make
 yum install kernel kernel-devel
