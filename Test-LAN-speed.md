@@ -19,9 +19,15 @@ Start iperf server with
 ```
 iperf3 -s
 ```
+
 ## On Ubuntu
+
 Install iperf with
 ```
-sudo apt-get install iperf
+sudo apt-get install iperf3
 ```
-
+and start a client with
+```
+iperf3 -c SERVER_ADDRESS
+```
+where `SERVER_ADDRESS` is the hostname of the CentOS machine.
