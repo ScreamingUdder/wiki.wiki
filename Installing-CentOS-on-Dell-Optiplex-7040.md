@@ -7,6 +7,9 @@ Steps to install CentOS 7.1:
   - Create a small swap partition, for example 32 GB is plenty
 - Set root password but no user account during install process
 - After install, download and install the ethernet drivers
+
+## Installing ethernet drivers
+For the ethernet port on the motherboard:
   - Firstly disable "Secure boot" in the BIOS
   - Download ethernet drivers from [here](https://downloadcenter.intel.com/download/15817/Intel-Network-Adapter-Driver-for-PCI-E-Gigabit-Network-Connections-under-Linux-?product=71307)
   - Transfer them to the test machine using a usb drive, you can mount it with `mkdir /mnt/usb && mount /dev/sdc1 /mnt/usb`
@@ -15,3 +18,47 @@ Steps to install CentOS 7.1:
   - Reboot, ethernet should now be working
   - `yum install net-tools`, after which you can use `ifconfig` to see ip etc
 
+For the 10 Gbps cards (Intel X540-T2):
+- If they are not already installed do
+```
+yum install gcc make
+yum install kernel kernel-devel
+```
+and reboot before continuing.
+
+- Download the latest driver
+```
+wget https://sourceforge.net/projects/e1000/files/ixgbe%20stable/4.4.6/ixgbe-4.4.6.tar.gz
+```
+- Extract and compile it
+```
+tar -xvf ixgbe-4.4.6.tar.gz
+cd ixgbe-4.4.6/src
+make
+```
+- You can check information of the compiled driver with
+```
+modinfo ./ixgbe.ko
+```
+
+- Now unload any old driver, load dependencies (they were listed in the modinfo output) and insert the new driver in the kernel
+```
+rmmod ixgbe.ko
+modprobe ptp
+modprobe dca
+modprobe vxlan
+insmod ./ixgbe.ko
+```
+
+- Check everything went ok with
+```
+dmesg
+```
+
+- and finally, do the install
+```
+make install
+modprobe ixgbe
+systemctl restart network
+dracut -f
+```
