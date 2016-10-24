@@ -3,3 +3,5 @@
 [Topic names and description](Kafka topics at ISIS Neutron and Muon Source)
 
 [NeXus format](NeXus format) - proposed format for ESS data files under construction
+
+[Test LAN speed](Test-LAN-speed) - how to install and use iperf to measure network speed on CentOS and Ubuntu
