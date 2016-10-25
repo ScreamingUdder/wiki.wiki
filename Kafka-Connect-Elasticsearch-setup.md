@@ -1,0 +1,55 @@
+# For setting up Kafka Connect for the Elastic Stack (ELK)
+
+[Kafka connect documentation](http://kafka.apache.org/documentation.html#connect)
+
+[Confluent blog](http://www.confluent.io/blog/streaming-data-oracle-using-oracle-goldengate-kafka-connect/)
+
+
+Installed ELK:
+
+```
+# install elasticsearch + logstash + kibana
+wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+echo "deb https://packages.elastic.co/elasticsearch/5.x/debian stable main" | sudo tee -a /etc/apt/sources.list
+echo "deb https://packages.elastic.co/logstash/5.0/debian stable main" | sudo tee -a /etc/apt/sources.list
+echo "deb https://packages.elastic.co/kibana/5.0.0-alpha/debian stable main" | sudo tee -a /etc/apt/sources.list
+sudo apt-get update
+sudo apt-get -y install elasticsearch logstash kibana
+```
+
+Started services:
+
+```
+sudo /bin/systemctl daemon-reload
+sudo systemctl start elasticsearch.service
+sudo systemctl start logstash.service
+sudo systemctl start kibana.service
+```
+
+Downloaded Kafka (which contains Kafka Connect):
+
+```
+wget http://mirror.vorboss.net/apache/kafka/0.9.0.1/kafka-0.9.0.1-src.tgz
+tar -zxf kafka-0.9.0.1-src.tgz
+```
+
+Downloaded kafka-connect-elasticsearch:
+
+```
+wget https://github.com/confluentinc/kafka-connect-elasticsearch/archive/v3.1.0-rc1.tar.gz
+tar -xzf v3.1.0-rc1.tar.gz
+```
+
+Edit `connect-standalone.properties` and `quickstart-elasticsearch.properties` to correct host and topic names.
+
+Start elasticsearch and kibana:
+```
+sudo systemctl start elasticsearch
+sudo systemctl start kibana
+```
+
+There should be pages available on localhost:9200 (elasticsearch) and localhost:5601 (kibana).
+Start the connector with:
+```
+bin/connect-standalone.sh config/connect-standalone.properties connector1.properties
+```
