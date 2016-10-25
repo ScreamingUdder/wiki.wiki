@@ -5,3 +5,5 @@
 [NeXus format](NeXus format) - proposed format for ESS data files under construction
 
 [Test LAN speed](Test-LAN-speed) - how to install and use iperf to measure network speed on CentOS and Ubuntu
+
+[Kafka-Connect ELK](Kafka-Connect-Elasticsearch-setup) - how to setup Kafka-Connect for Elasticsearch
