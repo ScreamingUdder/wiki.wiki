@@ -1,4 +1,4 @@
-# For setting up Kafka Connect for the Elastic Stack (ELK)
+## For setting up Kafka Connect for the Elastic Stack (ELK)
 
 [Kafka connect documentation](http://kafka.apache.org/documentation.html#connect)
 
