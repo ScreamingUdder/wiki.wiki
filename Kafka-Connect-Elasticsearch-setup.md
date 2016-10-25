@@ -27,7 +27,7 @@ sudo systemctl start kibana.service
 Downloaded Kafka (which contains Kafka Connect):
 
 ```
-wget http://mirror.vorboss.net/apache/kafka/0.9.0.1/kafka-0.9.0.1-src.tgz
+wget http://apache.mirror.anlx.net/kafka/0.9.0.1/kafka_2.11-0.9.0.1.tgz
 tar -zxf kafka-0.9.0.1-src.tgz
 ```
 
