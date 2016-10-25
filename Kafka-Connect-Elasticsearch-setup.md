@@ -53,5 +53,6 @@ sudo systemctl start kibana
 There should be pages available on localhost:9200 (elasticsearch) and localhost:5601 (kibana).
 Start the connector with:
 ```
+export CLASSPATH=/path/to/elasticsearch/connector/*
 bin/connect-standalone.sh config/connect-standalone.properties connector1.properties
 ```
