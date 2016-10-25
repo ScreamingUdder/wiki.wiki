@@ -6,6 +6,8 @@
 
 N.B. Confluent 3.0.1 claims to include the Elasticsearch connector, but I could not get it to work or find any evidence that it is actually there.
 
+### Steps
+
 Installed ELK:
 
 ```
