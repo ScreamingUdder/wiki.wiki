@@ -38,7 +38,11 @@ wget https://github.com/confluentinc/kafka-connect-elasticsearch/archive/v3.1.0-
 tar -xzf v3.1.0-rc1.tar.gz
 ```
 
-Edit `connect-standalone.properties` and `quickstart-elasticsearch.properties` to correct host and topic names.
+Edit `connect-standalone.properties` and `quickstart-elasticsearch.properties` to correct host and topic names. Note, if the topic name has caps then you'll need to map it to a lowercase name in `quickstart-elasticsearch.properties` or elasticsearch will be upset, for example:
+```
+topic.index.map=TOPIC_NAME_IN_CAPS:topic_name_in_lowercase
+topic.key.ignore = TOPIC_NAME_IN_CAPS
+```
 
 Start elasticsearch and kibana:
 ```
