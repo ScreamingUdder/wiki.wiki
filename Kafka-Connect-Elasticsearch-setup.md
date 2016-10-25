@@ -8,13 +8,12 @@
 Installed ELK:
 
 ```
-# install elasticsearch + logstash + kibana
+# install elasticsearch + kibana
 wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
 echo "deb https://packages.elastic.co/elasticsearch/5.x/debian stable main" | sudo tee -a /etc/apt/sources.list
-echo "deb https://packages.elastic.co/logstash/5.0/debian stable main" | sudo tee -a /etc/apt/sources.list
 echo "deb https://packages.elastic.co/kibana/5.0.0-alpha/debian stable main" | sudo tee -a /etc/apt/sources.list
 sudo apt-get update
-sudo apt-get -y install elasticsearch logstash kibana
+sudo apt-get -y install elasticsearch kibana
 ```
 
 Started services:
@@ -22,7 +21,6 @@ Started services:
 ```
 sudo /bin/systemctl daemon-reload
 sudo systemctl start elasticsearch.service
-sudo systemctl start logstash.service
 sudo systemctl start kibana.service
 ```
 
