@@ -4,6 +4,7 @@
 
 [Confluent blog](http://www.confluent.io/blog/streaming-data-oracle-using-oracle-goldengate-kafka-connect/)
 
+N.B. Confluent 3.0.1 claims to include the Elasticsearch connector, but I could not get it to work or find any evidence that it is actually there.
 
 Installed ELK:
 
