@@ -15,7 +15,7 @@ When the listener is started it must be known what sample environment logs will 
   - This would approximate how it is planned to look at ESS
 - Always write all sample environment logs in the first message of the run, SECI updates sample logs at start of run anyway. If a stream is joined later then always go back and get the first sample environment message.
   - Might make sense if we don't want to use a configuration service thing at ISIS
-- Remove the requirement for sample logs in timestep workspace and accumulated workspace to match? Maybe configuration service should only be used by the EPICS forwarder and Mantid should just pick up whatever is published to the sample log topic. What are the obstacles to this?
+- Remove the requirement for sample logs in timestep workspace and accumulated workspace to match? Maybe configuration service should only be used by the EPICS forwarder and Mantid should just pick up whatever is published to the sample log topic. What are the obstacles to this? Is configuration service needed for other things anyway?
 
 ## Connection parameters
 
