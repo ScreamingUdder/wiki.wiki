@@ -1,10 +1,10 @@
 # ISIS Kafka Live Listener
 
 ## Features to add
-- Handle sample environment logs in the Kafka Live Listener
+- [NON-FINAL IMPLEMENTATION COMPLETE] Handle sample environment logs in the Kafka Live Listener
   - Receive sample environment data from the EPICS to Kafka forwarder
-- Add ability to join the stream from the start of the current run
-- Add ability to join the stream from the start of any run still available on the Kafka cluster
+- [COMPLETE] Add ability to join the stream from the start of the current run
+- [LOW PRIORITY] Add ability to join the stream from the start of any run still available on the Kafka cluster
 
 ## Changes to Sample Environment Logs
 
