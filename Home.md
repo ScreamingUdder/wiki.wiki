@@ -10,4 +10,6 @@
 
 [ISIS Kafka Live Listener](ISIS-Kafka-Live-Listener) - notes on changes which need to be made to the live listener in Mantid
 
+[Deaggregation](Deaggregation) - plan for deaggregation of data from the events topic
+
 [Questions that need answering](Questions-that-need-answering) - the known unknowns
