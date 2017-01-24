@@ -1,4 +1,8 @@
 We want to deaggregate data into separate topics at ISIS to match ESS where these data will come from different producers rather than a single instrument server. This will allow greater sharing of implementation between ISIS and ESS, for example in the Mantid live listener, and make experience gained in developing and operating the ISIS system more relevant to the ESS.
 
 Proposed plan for changes:
-- Put "slow" sample environment data into a separate, single-partition topic. "Slow" here means time-value pair logs, not EPICS waveforms and AreaDetector.
+- Put "slow" sample environment data into a separate, single-partition topic. "Slow" here means time-value pair logs, not EPICS waveforms and AreaDetector. At ESS, and eventually at ISIS, these messages will come from the EPICS to Kafka forwarder. Thus the schema used by the EPICS forwarder must also be used here.
+- Put pulse information into a separate topic as this will somehow come from the detector group at ESS, possibly via EPICS. At the moment this is just a pulse time and proton charge. Pulse time (`frame_time`) should also still be included in event messages, it should be available through the global time system somehow and will also act as the pulse id to match events to a pulse info message and the proton charge.
+- Mantid stores time of flights as `float` (check this) so for now use float on the wire and get Morten to cast `int` to `float`. Not sure about this but it is easy to change later.
+- Continue to use "frame" terminology in schema unless there is resistance from ESS folk.
+- Change default value of the `end_of_frame` field in event messages to `true` so that it can be omitted by producers which do not support splitting into multiple messages per frame. This makes the implementation easier for the event formation units for now.
