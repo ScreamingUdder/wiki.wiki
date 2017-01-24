@@ -13,3 +13,6 @@ Unanswered questions:
   - If EOR is a time known in advance then it is easy... but what if a run ends at an unexpected time, by the push of a button or some kind of safe limit hit/interlock etc?
   - The system which knows when EOR was hit could publish an EOR message to every topic? If there is a short or even no pause between runs then this can result in other messages falling the wrong side of the EOR message.
   - EOR could be published to one topic and then consumer continues to listen to other topics for a specified duration, then throws away any message with a timestamp after the timestamp in the EOR message. Any message which is thrown away should be reconsumed as part of the next run, unless there is a similar system for start-of-run (SOR) and it falls before the SOR. This is a slightly more complex solution and requires all messages to be timestamped but is probably the most robust solution.
+
+## List of changes to bring to the attention of Freddie:
+- `frame_time` removed (use timestamp in Kafka header)
