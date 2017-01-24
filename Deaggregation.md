@@ -6,3 +6,6 @@ Proposed plan for changes:
 - Mantid stores time of flights as `float` (check this) so for now use float on the wire and get Morten to cast `int` to `float`. Not sure about this but it is easy to change later.
 - Continue to use "frame" terminology in schema unless there is resistance from ESS folk.
 - Change default value of the `end_of_frame` field in event messages to `true` so that it can be omitted by producers which do not support splitting into multiple messages per frame. This makes the implementation easier for the event formation units for now.
+
+Unanswered questions:
+- How do we handle detecting the end of the run?
