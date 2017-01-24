@@ -9,6 +9,6 @@ Proposed plan for changes:
 
 Unanswered questions:
 - How do we handle detecting the end-of-run (EOR) in every topic?
-  - If EOR is a time know in advance then it is easy... but what if a run ends at an unexpected time, by the push of a button or some kind of safe limit hit/interlock etc.
+  - If EOR is a time know in advance then it is easy... but what if a run ends at an unexpected time, by the push of a button or some kind of safe limit hit/interlock etc?
   - The system which knows when EOR was hit could publish an EOR message to every topic?
   - EOR could be published to one topic and then consumer continues to listen to other topics for a specified duration, then throws away any message with a timestamp after the timestamp in the EOR message. Any message which is thrown away should be reconsumed as part of the next run, unless there is a similar system for start-of-run (SOR) and it falls before the SOR.
