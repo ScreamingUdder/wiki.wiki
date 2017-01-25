@@ -18,6 +18,3 @@ Unanswered questions:
 - ISIS has `RunStatus` - does not look like this is used by Mantid anyway, can be removed? (YAGNI)
 - ISIS has `frame_number` - could be useful but do not see how we can do this at ESS; EFU has no knowledge of run start + end (to reset frame number to 0).
 - ISIS has `period` number, no problem this can be included as default to 0 when omitted.
-
-## List of changes to bring to the attention of Freddie:
-- `frame_time` removed (use timestamp in Kafka header)
