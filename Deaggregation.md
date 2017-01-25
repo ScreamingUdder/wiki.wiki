@@ -14,5 +14,10 @@ Unanswered questions:
   - The system which knows when EOR was hit could publish an EOR message to every topic? If there is a short or even no pause between runs then this can result in other messages falling the wrong side of the EOR message.
   - EOR could be published to one topic and then consumer continues to listen to other topics for a specified duration, then throws away any message with a timestamp after the timestamp in the EOR message. Any message which is thrown away should be reconsumed as part of the next run, unless there is a similar system for start-of-run (SOR) and it falls before the SOR. This is a slightly more complex solution and requires all messages to be timestamped but is probably the most robust solution.
 
+## Differences between ESS and ISIS requirements for schema
+- ISIS has `RunStatus` - does not look like this is used by Mantid anyway, can be removed? (YAGNI)
+- ISIS has `frame_number` - could be useful but do not see how we can do this at ESS; EFU has no knowledge of run start + end (to reset frame number to 0).
+- ISIS has `period` number, no problem this can be included as default to 0 when omitted.
+
 ## List of changes to bring to the attention of Freddie:
 - `frame_time` removed (use timestamp in Kafka header)
