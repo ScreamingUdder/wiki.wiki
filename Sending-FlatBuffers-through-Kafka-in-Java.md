@@ -16,4 +16,16 @@ for the consumer. These should be used for the keys and/or values depending on y
 
 ## Kafka Producer
 
-The FlatBuffer builder needs to be used to create a FlatBuffer before being sent by the producer. To create a FlatBuffer, you should follow the guides and documentation for creating a schema and generating its code, which can be found on [the FlatBuffers site.](http://google.github.io/flatbuffers/index.html)
+The FlatBuffer builder needs to be used to create a FlatBuffer before being sent by the producer. To create a FlatBuffer, you should follow the guides and documentation for creating a schema and generating its code, which can be found on [the FlatBuffers site.](http://google.github.io/flatbuffers/index.html)  
+
+First, initialise the FlatBuffer builder, and give it an initial size.
+```
+FlatBufferBuilder builder = new FlatBufferBuilder(1024);
+```
+Then, you need to create your object. In this example, ours will be called a Message. Remember to have your generated schema available to the project.    
+Our Message will only contain a string as its contents. As FlatBytes store binary, we must first convert our message to an integer using the builder like this:
+```
+int contents = builder.createString([STRING]);
+```
+[STRING] is replaced with whatever the contents of the message is intended to be.
+
