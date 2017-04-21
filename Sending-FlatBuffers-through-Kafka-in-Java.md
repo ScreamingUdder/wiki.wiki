@@ -42,6 +42,27 @@ To send this FlatBuffer through Kafka, we can create a ProducerRecord with the t
 ```
 builder.sizedByteArray()    
 ```
+## Kafka Consumer
+
+Setting up the consumer is slightly more involved. First of all, the consumer records need to be specified to take the byte arrays that the FlatBuffers will arrive at.`(props)` is the name of our properties that we've set. Remember the byte array deserializers.)
+```
+KafkaConsumer<byte[],byte[]> consumer = new KafkaConsumer<>(props);
+```
+Using byte[] is also necessary in the `ConsumerRecords` and `ConsumerRecord` objects when initialising them.
+For this guide, we will call each message received by the Consumer a `record`.
+The contents of the FlatBuffer can now be access like so:
+```
+byte[] bytes = record.value();
+```
+This will give us the byte array of the message. We can then access the original message in its string form, by wrapping this array in a ByteBuffer, and using the `getRootasMessage` function provided by the generated Message object.
+```
+java.nio.ByteBuffer buf = java.nio.ByteBuffer.wrap(bytes);
+Message message = Message.getRootAsMessage(buf);
+```
+And as the field in our `Message` is called `contents`, we can access it's string with
+```
+Message.contents()
+```
 
 
 
