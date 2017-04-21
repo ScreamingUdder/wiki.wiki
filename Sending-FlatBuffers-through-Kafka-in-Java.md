@@ -28,4 +28,20 @@ Our Message will only contain a string as its contents. As FlatBytes store binar
 int contents = builder.createString([STRING]);
 ```
 [STRING] is replaced with whatever the contents of the message is intended to be.
+Then, we need to create the Message object and add this byte array to it, and then convert the entire object to a byte array. For our Message object we'll do the following:
+```
+Message.startMessage(builder);
+Message.addContents(builder,contents);
+int messageBinary = Message.endMessage(builder);
+```
+Finally, the builder is called to finish building, with the new int we made.
+```
+builder.finish(messageBinary);
+```
+To send this FlatBuffer through Kafka, we can create a ProducerRecord with the topic name and
+```
+builder.sizedByteArray()    
+```
+
+
 
