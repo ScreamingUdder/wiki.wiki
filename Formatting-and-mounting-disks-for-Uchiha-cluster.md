@@ -111,3 +111,5 @@ Units = sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 65536 bytes / 65536 bytes
 ```
+
+Use `blkid` to find the UUID of the drive, make a directory (`/data` in this case) to mount at, then add to `/etc/fstab`. Don't forget to `mount -a` to catch any error introduced to fstab before doing a reboot, reduces the risk of finding you are not able to boot.
