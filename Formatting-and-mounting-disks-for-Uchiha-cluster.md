@@ -120,6 +120,7 @@ parted
 print all
 quit
 parted /dev/sdb
+mktable gpt
 mkpart primary xfs 1MB -1
 quit
 partprobe /dev/sdb
