@@ -123,5 +123,6 @@ parted /dev/sdb
 mkpart primary xfs 1MB -1
 quit
 partprobe /dev/sdb
+mkfs.xfs /dev/sdb1
 ```
 Then update fstab as described above.
