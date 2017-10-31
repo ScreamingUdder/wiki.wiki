@@ -114,7 +114,7 @@ I/O size (minimum/optimal): 65536 bytes / 65536 bytes
 
 Use `blkid` to find the UUID of the drive, make a directory (`/data` in this case) to mount at, then add to `/etc/fstab`. Don't forget to `mount -a` to catch any error introduced to fstab before doing a reboot, reduces the risk of finding you are not able to boot.
 
-The machines which RAID 0 arrays required use of GPT not MBR and therefore instead used `parted` to create their partitions:
+The machines with RAID 0 arrays required use of GPT not MBR and therefore I instead used `parted` to create their partitions:
 ```
 parted
 print all
