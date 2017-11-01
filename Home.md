@@ -1,6 +1,8 @@
 [Setting up the test machines](Installing-CentOS-on-Dell-Optiplex-7040)
 
-[Setting up data disks for Uchiha cluster machines](Formatting-and-mounting-disks-for-Uchiha-cluster)
+Setting up production cluster:
+  [Setting up data disks for Uchiha cluster machines](Formatting-and-mounting-disks-for-Uchiha-cluster)
+  [Enabling system clock sync](Enabling-system-clock-sync)
 
 [Topic names and description](Kafka-topics-at-ISIS-Neutron-and-Muon-Source)
 
