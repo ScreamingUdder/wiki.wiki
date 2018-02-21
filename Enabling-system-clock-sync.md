@@ -7,3 +7,8 @@ Then use ISIS NTP server to set the time
 ```
 ntpdate time.rl.ac.uk
 ```
+Then keep updated with
+```
+systemctl enable ntpd
+systemctl start ntpd
+```
